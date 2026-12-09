@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laue X-ray Diffraction Simulation | Virtual Labs</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Top Header Bar -->
+  <header class="vl-header">
+    <div class="vl-header-inner">
+      <button
+        id="sidebarToggle"
+        class="vl-hamburger"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="true"
+        aria-controls="sidebarNav"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <a href="#aim" class="vl-brand" id="brandHomeLink" title="Virtual Labs - Solid State Physics">
+        <!-- Custom SVG Virtual Labs Logo -->
+        <svg class="vl-logo-svg" viewBox="0 0 64 64" width="44" height="44" aria-hidden="true">
+          <circle cx="32" cy="32" r="29" fill="#FFFFFF" stroke="#2B7BBA" stroke-width="2.5" />
+          <ellipse cx="32" cy="32" rx="23" ry="10" transform="rotate(-30 32 32)" fill="none" stroke="#1F4E78" stroke-width="2" />
+          <ellipse cx="32" cy="32" rx="23" ry="10" transform="rotate(30 32 32)" fill="none" stroke="#2B7BBA" stroke-width="2" />
+          <ellipse cx="32" cy="32" rx="23" ry="10" transform="rotate(90 32 32)" fill="none" stroke="#FF6600" stroke-width="2" stroke-dasharray="4 2" />
+          <circle cx="32" cy="32" r="5" fill="#FF6600" />
+          <circle cx="51" cy="21" r="2.6" fill="#1F4E78" />
+          <circle cx="13" cy="21" r="2.6" fill="#2B7BBA" />
+          <circle cx="32" cy="9" r="2.6" fill="#FF6600" />
+        </svg>
+        <div class="vl-brand-text">
+          <span class="vl-brand-title">Virtual <span class="vl-brand-accent">Labs</span></span>
+          <span class="vl-brand-subtitle">An MoE Govt of India Initiative</span>
+        </div>
+      </a>
+    </div>
+    <div class="vl-orange-bar" aria-hidden="true"></div>
+  </header>
+
+  <!-- Breadcrumb Bar -->
+  <nav class="vl-breadcrumb-bar" aria-label="Breadcrumb">
+    <div class="vl-breadcrumb-inner">
+      <a href="#aim" class="vl-crumb-link" data-nav="aim">Physical Sciences</a>
+      <span class="vl-crumb-sep" aria-hidden="true">&gt;</span>
+      <a href="#aim" class="vl-crumb-link" data-nav="aim">Solid State Physics</a>
+      <span class="vl-crumb-sep" aria-hidden="true">&gt;</span>
+      <span class="vl-crumb-current">Experiments</span>
+    </div>
+  </nav>
+
+  <!-- Two-Column Main Layout -->
+  <div class="vl-workspace">
+    <!-- Left Sidebar Navigation -->
+    <aside id="sidebarNav" class="vl-sidebar" aria-label="Experiment Sections">
+      <ul class="vl-nav-list" role="tablist" aria-orientation="vertical">
+        <li><button type="button" class="vl-nav-item active" data-tab="aim" role="tab" aria-selected="true">Aim</button></li>
+        <li><button type="button" class="vl-nav-item" data-tab="theory" role="tab" aria-selected="false">Theory</button></li>
+        <li><button type="button" class="vl-nav-item" data-tab="pretest" role="tab" aria-selected="false">Pretest</button></li>
+        <li><button type="button" class="vl-nav-item" data-tab="procedure" role="tab" aria-selected="false">Procedure</button></li>
+        <li><button type="button" class="vl-nav-item" data-tab="simulation" role="tab" aria-selected="false">Simulation</button></li>
+        <li><button type="button" class="vl-nav-item" data-tab="posttest" role="tab" aria-selected="false">Posttest</button></li>
+        <li><button type="button" class="vl-nav-item" data-tab="references" role="tab" aria-selected="false">References</button></li>
+        <li><button type="button" class="vl-nav-item" data-tab="feedback" role="tab" aria-selected="false">Feedback</button></li>
+      </ul>
+    </aside>
+
+    <!-- Sidebar Backdrop for Mobile Drawer -->
+    <div id="sidebarBackdrop" class="vl-sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Main Content Area -->
+    <main class="vl-main" id="mainContent">
+      <div class="vl-title-header">
+        <h1 class="vl-experiment-title">
+          Diffraction through 3D Crystal Lattices: Laue X-ray Diffraction Simulation
+        </h1>
+        <hr class="vl-title-divider" />
+      </div>
+
+      <!-- Dynamic Tab Panels -->
+      <section id="tabContent" class="vl-tab-content" aria-live="polite"></section>
+    </main>
+  </div>
+
+  <!-- Viewable & Printable Experiment Report Modal -->
+  <div id="reportModal" class="vl-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="reportModalTitle" hidden>
+    <div class="vl-modal">
+      <div class="vl-modal-header">
+        <h2 id="reportModalTitle" class="vl-modal-title">Laue X-ray Diffraction — Simulation Report</h2>
+        <div class="vl-modal-actions">
+          <button type="button" id="btnReportExportCSV" class="vl-btn vl-btn-outline">Export CSV</button>
+          <button type="button" id="btnReportPrint" class="vl-btn vl-btn-primary">Print / Save PDF</button>
+          <button type="button" id="btnReportClose" class="vl-btn vl-btn-orange">Close</button>
+        </div>
+      </div>
+      <div id="reportModalBody" class="vl-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="vlToast" class="vl-toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Modular Scripts (work seamlessly on both file:// and HTTP servers) -->
+  <script defer src="js/physics.js"></script>
+  <script defer src="js/renderer3d.js"></script>
+  <script defer src="js/detector.js"></script>
+  <script defer src="js/content.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
